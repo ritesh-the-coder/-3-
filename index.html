@@ -10,32 +10,37 @@
 body {
     margin: 0;
     font-family: 'Poppins', sans-serif;
-    background: black;
+    background: linear-gradient(to bottom, #000000, #1a001a);
     color: white;
     text-align: center;
 }
 
-/* Game */
-#game {
-    height: 100vh;
-}
-
-/* Falling hearts */
-.heart {
-    position: absolute;
-    font-size: 25px;
-    cursor: pointer;
-    animation: fall 4s linear infinite;
-}
-
-@keyframes fall {
-    0% { top: -10px; }
-    100% { top: 100vh; }
-}
-
 /* Lock Screen */
 #lockScreen {
-    display: none;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Input */
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+}
+
+/* Button */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    margin-top: 10px;
+    background: #ff0066;
+    color: white;
+    cursor: pointer;
 }
 
 /* Explosion Screen */
@@ -44,10 +49,9 @@ body {
     height: 100vh;
     justify-content: center;
     align-items: center;
-    flex-direction: column;
 }
 
-/* ILY Text */
+/* ILY */
 .ily {
     font-size: 60px;
     color: #ff4da6;
@@ -70,14 +74,16 @@ body {
     font-size: 45px;
     color: #ff4da6;
     text-shadow: 0 0 10px #ff4da6;
+    margin-top: 30px;
 }
 
 .container {
     max-width: 700px;
-    margin: auto;
+    margin: 50px auto;
     padding: 30px;
     background: rgba(255,255,255,0.1);
     border-radius: 20px;
+    line-height: 1.8;
 }
 </style>
 
@@ -85,19 +91,13 @@ body {
 
 <body>
 
-<!-- GAME -->
-<div id="game">
-    <h2>Catch the hearts to unlock something special 💖</h2>
-    <p>Hearts collected: <span id="score">0</span>/5</p>
-</div>
-
-<!-- LOCK -->
+<!-- PASSWORD SCREEN -->
 <div id="lockScreen">
-    <h2>Password Unlocked 💘</h2>
-    <p id="revealedPassword"></p>
+    <h2>Only for you 💖</h2>
+    <p>Enter the password… if you know it 😏</p>
     <input type="password" id="password">
     <button onclick="checkPassword()">Unlock</button>
-    <p id="error"></p>
+    <p id="error" style="color:red;"></p>
 </div>
 
 <!-- EXPLOSION -->
@@ -114,39 +114,16 @@ body {
 <div id="text"></div>
 </div>
 
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
 </div>
 
 <script>
-let score = 0;
-
-/* Game hearts */
-function createHeart() {
-    const heart = document.createElement("div");
-    heart.classList.add("heart");
-    heart.innerHTML = "❤️";
-    heart.style.left = Math.random() * 100 + "vw";
-    document.body.appendChild(heart);
-
-    heart.onclick = () => {
-        heart.remove();
-        score++;
-        document.getElementById("score").innerText = score;
-
-        if(score >= 5) {
-            document.getElementById("game").style.display = "none";
-            document.getElementById("lockScreen").style.display = "block";
-            document.getElementById("revealedPassword").innerText = "Mine Love Forever 💘";
-        }
-    };
-
-    setTimeout(() => heart.remove(), 4000);
-}
-
-setInterval(createHeart, 800);
-
-/* Password */
 const correctPassword = "Mine Love Forever";
 
+/* Password Check */
 function checkPassword() {
     let input = document.getElementById("password").value;
 
@@ -164,7 +141,7 @@ function checkPassword() {
     }
 }
 
-/* Typing */
+/* Typing Effect */
 const text = `It’s 12 in the afternoon… yet my heart feels something else,
 Maybe you’re busy in school,
 while I’m here… lost in you myself. ❤️
