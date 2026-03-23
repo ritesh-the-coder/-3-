@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Palchin 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+/* Game */
+#game {
+    height: 100vh;
+}
+
+/* Falling hearts */
+.heart {
+    position: absolute;
+    font-size: 25px;
+    cursor: pointer;
+    animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+    0% { top: -10px; }
+    100% { top: 100vh; }
+}
+
+/* Lock Screen */
+#lockScreen {
+    display: none;
+}
+
+/* Explosion Screen */
+#explosion {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* ILY Text */
+.ily {
+    font-size: 60px;
+    color: #ff4da6;
+    text-shadow: 0 0 20px #ff4da6, 0 0 40px #ff1a75;
+    animation: explode 1s ease forwards;
+}
+
+@keyframes explode {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1.5); opacity: 1; }
+}
+
+/* Main Content */
+#mainContent {
+    display: none;
+}
+
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #ff4da6;
+    text-shadow: 0 0 10px #ff4da6;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- GAME -->
+<div id="game">
+    <h2>Catch the hearts to unlock something special 💖</h2>
+    <p>Hearts collected: <span id="score">0</span>/5</p>
+</div>
+
+<!-- LOCK -->
+<div id="lockScreen">
+    <h2>Password Unlocked 💘</h2>
+    <p id="revealedPassword"></p>
+    <input type="password" id="password">
+    <button onclick="checkPassword()">Unlock</button>
+    <p id="error"></p>
+</div>
+
+<!-- EXPLOSION -->
+<div id="explosion">
+    <div class="ily">I LOVE YOU ❤️</div>
+</div>
+
+<!-- MAIN -->
+<div id="mainContent">
+
+<div class="title">Palchin 💖</div>
+
+<div class="container">
+<div id="text"></div>
+</div>
+
+</div>
+
+<script>
+let score = 0;
+
+/* Game hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    heart.onclick = () => {
+        heart.remove();
+        score++;
+        document.getElementById("score").innerText = score;
+
+        if(score >= 5) {
+            document.getElementById("game").style.display = "none";
+            document.getElementById("lockScreen").style.display = "block";
+            document.getElementById("revealedPassword").innerText = "Mine Love Forever 💘";
+        }
+    };
+
+    setTimeout(() => heart.remove(), 4000);
+}
+
+setInterval(createHeart, 800);
+
+/* Password */
+const correctPassword = "Mine Love Forever";
+
+function checkPassword() {
+    let input = document.getElementById("password").value;
+
+    if(input === correctPassword) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("explosion").style.display = "flex";
+
+        setTimeout(() => {
+            document.getElementById("explosion").style.display = "none";
+            document.getElementById("mainContent").style.display = "block";
+            typingEffect();
+        }, 2000);
+    } else {
+        document.getElementById("error").innerText = "Wrong Password 😢";
+    }
+}
+
+/* Typing */
+const text = `It’s 12 in the afternoon… yet my heart feels something else,
+Maybe you’re busy in school,
+while I’m here… lost in you myself. ❤️
+
+Among your books, you must be building your dreams so bright,
+And here I am… building my future with you in my sight. 💖
+
+Your smile crosses my mind, and my heart starts to glow,
+Your name pauses time… like it doesn’t want to go. ✨
+
+Sometimes I wish you’d just appear in front of me,
+And I’d say nothing at all… just let my eyes speak silently. ❤️‍🔥
+
+Maybe you’re busy there, in your own little world,
+And I’m here missing you… every second, every thought unfurled. 🥀❤️
+
+Honestly… my heart just wants one thing every second—
+that you come back soon… and I finally get to talk to you. ❤️`;
+
+let i = 0;
+function typingEffect() {
+    if (i < text.length) {
+        document.getElementById("text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typingEffect, 25);
+    }
+}
+</script>
+
+</body>
+</html>
